@@ -11,15 +11,27 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
-          node-version: 18
+          node-version: 'lts/*'
 
-      - name: Install Newman
-        run: npm install -g newman
+      - name: Install Newman and HTML reporter
+        run: npm install -g newman@6 newman-reporter-htmlextra
 
       - name: Run Collection
-        run: newman run CreateProduct.json -d userData.json -e QAEnvNew.json
+        run: >
+          newman run CreateProduct.json
+          -d userData.json
+          -e QAEnvNew.json
+          -r cli,htmlextra
+          --reporter-htmlextra-export report.html
+
+      - name: Upload Report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: newman-report
+          path: report.html
