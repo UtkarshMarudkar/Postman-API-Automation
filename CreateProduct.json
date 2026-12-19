@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "b5e41b1a-be7e-4ac7-808e-397ce23446c6",
+    "name": "Data Driven",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56573831",
+    "_collection_link": "https://go.postman.co/collection/56573831-b5e41b1a-be7e-4ac7-808e-397ce23446c6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Product - DATA driven Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(201);",
+              "})",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Title matches\", ()=>{",
+              "    pm.expect(response.title).to.eql(pm.environment.get(\"productName\"));",
+              "});",
+              "",
+              "pm.test(\"Price matches\", ()=> {",
+              "    pm.expect(response.price).to.eql(Number(pm.environment.get(\"productPrice\")));",
+              "});",
+              "",
+              "pm.test(\"Description matches\", ()=>{",
+              "    pm.expect(response.description).to.eql(\"Product created for API Testing\");",
+              "});",
+              "",
+              "pm.test(\"Category matches\", ()=> {",
+              "    pm.expect(response.category).to.eql(\"electronics\");",
+              "});",
+              "",
+              "pm.test(\"Iteration number logged\", ()=> {",
+              "    console.log(\"Completed iteration:\", pm.info.iteration);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomId = Math.floor(Math.random() * 100000);",
+              "let productName = \"Test Product \" + randomId;",
+              "console.log(productName);",
+              "let productPrice = Math.floor(Math.random() * 1000) + 100;",
+              "console.log(productPrice);",
+              "",
+              "pm.environment.set(\"productName\",productName);",
+              "pm.environment.set(\"productPrice\", productPrice);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\" : \"{{productName}}\",\r\n    \"price\" : {{productPrice}},\r\n    \"description\" : \"Product created for API Testing\",\r\n    \"category\" : \"electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

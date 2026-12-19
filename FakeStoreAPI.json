@@ -1,0 +1,610 @@
+{
+  "info": {
+    "_postman_id": "8b9407e4-4351-4650-b500-a24ee3676253",
+    "name": "Product Apis",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60879051",
+    "_collection_link": "https://go.postman.co/collection/60879051-8b9407e4-4351-4650-b500-a24ee3676253?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "",
+              " var jsonData = pm.response.json();",
+              "",
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "",
+              "pm.test(\"validate resposnse is in JSON\", ()=>",
+              "{",
+              "    pm.response.to.be.json;",
+              "})",
+              "",
+              "pm.test(\"validate response is an array\", ()=>",
+              "{",
+              "    //var jsonData = pm.response.json();",
+              "    console.log(jsonData);",
+              "})",
+              "",
+              "pm.test(\"validate the product count is 20 \", ()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.length).to.eql(20);",
+              "})",
+              "",
+              "pm.test(\"validate count greter than 0\", ()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.length).to.be.greaterThan(0);",
+              "})",
+              "",
+              "pm.test(\"validate each product has mandatory properties\", ()=>",
+              "{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product).to.have.property('id');",
+              "        pm.expect(product).to.have.property('title');",
+              "        pm.expect(product).to.have.property('price');",
+              "        pm.expect(product).to.have.property('description');",
+              "        pm.expect(product).to.have.property('category');",
+              "        pm.expect(product).to.have.property('image');",
+              "        pm.expect(product.rating).to.have.property('rate');",
+              "        pm.expect(product.rating).to.have.property('count');",
+              "    })",
+              "})",
+              "",
+              "pm.test(\"validate the datatype\", ()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product.id).to.be.a('number');",
+              "        pm.expect(product.title).to.be.a('string');",
+              "        pm.expect(product.price).to.be.a('number');",
+              "        pm.expect(product.description).to.be.a('string');",
+              "        pm.expect(product.category).to.be.a('string');",
+              "        pm.expect(product.image).to.be.a('string');",
+              "        pm.expect(product.rating.rate).to.be.a('number');",
+              "        pm.expect(product.rating.count).to.be.a('number');",
+              "    })",
+              "})",
+              "",
+              "pm.test(\"validate the image is URL\", ()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product.image).to.match(/^https?:\\/\\/.+\\..+\\/.+/);",
+              "    })",
+              "})",
+              "",
+              "pm.test(\"Prize greater than 0, should not be negative\", ()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product.price).to.be.greaterThan(0);",
+              "    })",
+              "})",
+              "",
+              "pm.test(\"validate prie is within the range\", ()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product.price).to.be.within(1,1000);",
+              "    })",
+              "})",
+              "",
+              "pm.test(\"validate category should not be empty\",()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product.category).to.not.be.empty;",
+              "    })",
+              "})",
+              "",
+              "pm.test(\"validate category belongs to allowed list\",()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    var allowedCategories = [\"men's clothing\", \"women's clothing\", \"jewelery\", \"electronics\"];",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(allowedCategories).to.include(product.category);",
+              "    }) ",
+              "})",
+              "",
+              "pm.test(\"validate nested object - rating\",()=>{",
+              "    //var jsonData = pm.response.json();",
+              "    jsonData.forEach(function(product){",
+              "        pm.expect(product.rating).to.be.an('object');",
+              "        pm.expect(product.rating.rate).to.be.a('number');",
+              "        pm.expect(product.rating).to.have.property('rate');",
+              "        pm.expect(product.rating).to.have.property('count');",
+              "",
+              "    })",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "",
+              "pm.test(\"validate resposnse is in JSON\", ()=>",
+              "{",
+              "    pm.response.to.be.json;",
+              "})",
+              "",
+              "pm.test(\"validate response is an object\", ()=>",
+              "{",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "})",
+              "",
+              "pm.test(\"validate the productID is correct\",()=>{",
+              "    pm.expect(jsonData.id).to.be.equal(1);",
+              "})",
+              "",
+              "pm.test(\"validate the properties of the response\", ()=>{",
+              "    pm.expect(jsonData).to.have.property('id');",
+              "    pm.expect(jsonData).to.have.property('title');",
+              "    pm.expect(jsonData).to.have.property('price');",
+              "    pm.expect(jsonData).to.have.property('category');",
+              "    pm.expect(jsonData.rating).to.have.property('rate');",
+              "    pm.expect(jsonData.rating).to.have.property('count');",
+              "})",
+              "",
+              "pm.test(\"validate the datatype\", ()=>{",
+              "    pm.expect(jsonData.id).to.be.a('number');",
+              "    pm.expect(jsonData.title).to.be.a('string');",
+              "    pm.expect(jsonData.price).to.be.a('number');",
+              "    pm.expect(jsonData.description).to.be.a('string');",
+              "    pm.expect(jsonData.category).to.be.a('string');",
+              "    pm.expect(jsonData.image).to.be.a('string');",
+              "    pm.expect(jsonData.rating.rate).to.be.a('number');",
+              "    pm.expect(jsonData.rating.count).to.be.a('number');",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Product  - Invalid ProductID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const requestID = Number(pm.request.url.toString().split(\"/\").pop());",
+              "console.log(requestID)",
+              "",
+              "const actualID = Number(pm.response.text());",
+              "console.log(actualID)",
+              "",
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "",
+              "if(actualID === requestID){",
+              "    pm.test(\"validate the requestID\",()=>{",
+              "        pm.expect(actualID).to.eql(requestID);",
+              "    })",
+              "} else{",
+              "    pm.test(\"validate invaild ID\",()=>{",
+              "        pm.expect(actualID).to.not.eql(requestID);",
+              "    })",
+              "}",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/100",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "100"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "console.log(pm.environment.get(\"productName\"));",
+              "console.log(pm.environment.get(\"productPrice\"));",
+              "",
+              "pm.test(\"validate the statuscode\",()=>{",
+              "    pm.response.to.have.status(201);",
+              "})",
+              "",
+              "pm.test(\"response body is not empty\",()=>{",
+              "    pm.expect(pm.response.json()).to.not.be.empty;",
+              "})",
+              "",
+              "let requestData = pm.request.body.raw;",
+              "let requestJson = JSON.parse(requestData);",
+              "let resposnseJson = pm.response.json();",
+              "",
+              "pm.test(\"validate request data matches to response data\",()=>{",
+              "    pm.expect(resposnseJson.title).to.be.eql(requestJson.title);",
+              "    pm.expect(resposnseJson.price).to.be.eql(requestJson.price);",
+              "    pm.expect(resposnseJson.description).to.be.eql(requestJson.description);",
+              "    pm.expect(resposnseJson.category).to.be.eql(requestJson.category);",
+              "})",
+              "",
+              "pm.environment.set(\"productId\", resposnseJson.id);",
+              "console.log(pm.environment.set(\"productId\", resposnseJson.id));"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let randomId = Math.floor(Math.random() * 100000);",
+              "let productName = \"Test Product \" + randomId;",
+              "console.log(productName);",
+              "let productPrice = Math.floor(Math.random() * 1000) + 100;",
+              "console.log(productPrice);",
+              "",
+              "pm.environment.set(\"productName\",productName);",
+              "pm.environment.set(\"productPrice\", productPrice);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\" : \"{{productName}}\",\r\n    \"price\" : {{productPrice}},\r\n    \"description\" : \"Product created for API Testing\",\r\n    \"category\" : \"electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Product - DATA driven",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(201);",
+              "})",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Title matches\", ()=>{",
+              "    pm.expect(response.title).to.eql(pm.environment.get(\"productName\"));",
+              "});",
+              "",
+              "pm.test(\"Price matches\", ()=> {",
+              "    pm.expect(response.price).to.eql(Number(pm.environment.get(\"productPrice\")));",
+              "});",
+              "",
+              "pm.test(\"Description matches\", ()=>{",
+              "    pm.expect(response.description).to.eql(\"Product created for API Testing\");",
+              "});",
+              "",
+              "pm.test(\"Category matches\", ()=> {",
+              "    pm.expect(response.category).to.eql(\"electronics\");",
+              "});",
+              "",
+              "pm.test(\"Iteration number logged\", ()=> {",
+              "    console.log(\"Completed iteration:\", pm.info.iteration);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "let randomId = Math.floor(Math.random() * 100000);",
+              "let productName = \"Test Product \" + randomId;",
+              "console.log(productName);",
+              "let productPrice = Math.floor(Math.random() * 1000) + 100;",
+              "console.log(productPrice);",
+              "",
+              "pm.environment.set(\"productName\",productName);",
+              "pm.environment.set(\"productPrice\", productPrice);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\" : \"{{productName}}\",\r\n    \"price\" : {{productPrice}},\r\n    \"description\" : \"Product created for API Testing\",\r\n    \"category\" : \"electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product - PUT",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "",
+              "pm.test(\"validate resposnse is in JSON\", ()=>",
+              "{",
+              "    pm.response.to.be.json;",
+              "})",
+              "",
+              "let responseJson = pm.response.json();",
+              "",
+              "pm.test(\"validate the product id\",()=>{",
+              "    pm.expect(responseJson.id).to.eql(pm.environment.get(\"productId\"));",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\" : \"Automation API req chain\",\r\n    \"price\" : 251,\r\n    \"description\" : \"Product created for API Testing\",\r\n    \"category\" : \"electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products/{{productId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get a Product Copy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "",
+              "pm.test(\"validate status code\", ()=>",
+              "{",
+              "    pm.response.to.have.status(200);",
+              "})",
+              "",
+              "pm.test(\"validate resposnse is in JSON\", ()=>",
+              "{",
+              "    pm.response.to.be.json;",
+              "})",
+              "",
+              "pm.test(\"validate response is an object\", ()=>",
+              "{",
+              "    pm.expect(jsonData).to.be.an('object');",
+              "})",
+              "",
+              "pm.test(\"validate the productID is correct\",()=>{",
+              "    pm.expect(jsonData.id).to.be.equal(1);",
+              "})",
+              "",
+              "pm.test(\"validate the properties of the response\", ()=>{",
+              "    pm.expect(jsonData).to.have.property('id');",
+              "    pm.expect(jsonData).to.have.property('title');",
+              "    pm.expect(jsonData).to.have.property('price');",
+              "    pm.expect(jsonData).to.have.property('category');",
+              "    pm.expect(jsonData.rating).to.have.property('rate');",
+              "    pm.expect(jsonData.rating).to.have.property('count');",
+              "})",
+              "",
+              "pm.test(\"validate the datatype\", ()=>{",
+              "    pm.expect(jsonData.id).to.be.a('number');",
+              "    pm.expect(jsonData.title).to.be.a('string');",
+              "    pm.expect(jsonData.price).to.be.a('number');",
+              "    pm.expect(jsonData.description).to.be.a('string');",
+              "    pm.expect(jsonData.category).to.be.a('string');",
+              "    pm.expect(jsonData.image).to.be.a('string');",
+              "    pm.expect(jsonData.rating.rate).to.be.a('number');",
+              "    pm.expect(jsonData.rating.count).to.be.a('number');",
+              "})"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\" : \"Automation API req chain\",\r\n    \"price\" : 251,\r\n    \"description\" : \"Product created for API Testing\",\r\n    \"category\" : \"electronics\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products/{{productId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Partial Update - PATCH",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"price\" : 850\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products/{{productId}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "{{productId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "productID",
+      "value": ""
+    }
+  ]
+}

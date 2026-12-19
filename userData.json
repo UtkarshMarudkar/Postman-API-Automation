@@ -1,0 +1,22 @@
+[
+
+
+{
+"title": "Blue Cotton Shirt",
+"price": 29.99,
+"description": "Comfortable cotton shirt",
+"category": "men's clothing"
+},
+{
+"title": "Wireless Mouse",
+"price": 19.99,
+"description": "Ergonomic wireless mouse",
+"category": "electronics"
+},
+{
+"title": "Women's Handbag",
+"price": 49.99,
+"description": "Stylish leather handbag",
+"category": "women's clothing"
+}
+]
